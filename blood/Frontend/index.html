@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodConnect | Camp Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="brand">
+        <div class="brand-icon"><i class="fas fa-heart-pulse"></i></div>
+        <div>
+            <h2>BloodConnect</h2>
+            <span>Management Portal</span>
+        </div>
+    </div>
+
+    <div class="nav-title">MAIN MENU</div>
+
+    <a href="#" class="nav-link active">
+        <i class="fas fa-border-all"></i> Dashboard
+    </a>
+
+    <a href="#campSection" class="nav-link">
+        <i class="fas fa-hand-holding-medical"></i> Donation Camps
+    </a>
+
+    <div class="sidebar-bottom">
+        <div class="support-card">
+            <i class="fas fa-heart"></i>
+            <h3>Save Lives Together</h3>
+            <p>Every donation makes a difference.</p>
+        </div>
+        <p class="version">BloodConnect v1.0</p>
+    </div>
+</div>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <p class="breadcrumb">Pages / Dashboard</p>
+            <h1>Dashboard</h1>
+        </div>
+        <div class="profile">
+            <div class="profile-icon">BC</div>
+            <div>
+                <h4>Administrator</h4>
+                <span>Camp Manager</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="welcome">
+        <div>
+            <span class="welcome-tag">BLOOD DONATION MANAGEMENT</span>
+            <h2>Welcome to BloodConnect</h2>
+            <p>Manage donation camps and make every contribution count.</p>
+        </div>
+        <div class="welcome-icon">
+            <i class="fas fa-droplet"></i>
+        </div>
+    </section>
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon red">
+                <i class="fas fa-hospital"></i>
+            </div>
+            <p>Total Camps</p>
+            <h2 id="totalCamps">0</h2>
+            <span>Registered donation camps</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green">
+                <i class="fas fa-users"></i>
+            </div>
+            <p>Expected Donors</p>
+            <h2 id="totalDonors">0</h2>
+            <span>Across all camps</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon orange">
+                <i class="fas fa-calendar-check"></i>
+            </div>
+            <p>Upcoming Camps</p>
+            <h2 id="upcomingCamps">0</h2>
+            <span>Scheduled from today</span>
+        </div>
+    </section>
+
+    <section class="content-section" id="campSection">
+
+        <div class="section-header">
+            <div>
+                <h2>Donation Camps</h2>
+                <p>Manage and monitor all registered camps.</p>
+            </div>
+
+            <button class="add-btn" onclick="openForm()">
+                <i class="fas fa-plus"></i> Add New Camp
+            </button>
+        </div>
+
+        <div class="toolbar">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput"
+                       placeholder="Search by camp name or city..."
+                       oninput="renderCamps()">
+            </div>
+
+            <button class="refresh-btn" onclick="loadCamps()">
+                <i class="fas fa-rotate"></i> Refresh
+            </button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Camp Details</th>
+                        <th>Organizer</th>
+                        <th>Location</th>
+                        <th>Camp Date</th>
+                        <th>Expected Donors</th>
+                        <th>Contact</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="campTableBody">
+                    <tr>
+                        <td colspan="7" class="empty">
+                            Loading donation camps...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 BloodConnect. Every Drop Counts.</p>
+    </footer>
+
+</main>
+
+<!-- Add / Edit Modal -->
+
+<div class="modal-overlay" id="campModal">
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <span class="modal-tag">CAMP MANAGEMENT</span>
+                <h2 id="modalTitle">Add New Camp</h2>
+                <p>Enter the donation camp details below.</p>
+            </div>
+
+            <button class="close-btn" onclick="closeForm()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <form id="campForm">
+
+            <input type="hidden" id="campId">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Camp Name *</label>
+                    <input type="text" id="campName" placeholder="Enter camp name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Organizer Name *</label>
+                    <input type="text" id="organizerName" placeholder="Enter organizer name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Venue *</label>
+                    <input type="text" id="venue" placeholder="Enter venue" required>
+                </div>
+
+                <div class="form-group">
+                    <label>City *</label>
+                    <input type="text" id="city" placeholder="Enter city" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Camp Date *</label>
+                    <input type="date" id="campDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Contact Number *</label>
+                    <input type="tel" id="contactNumber"
+                           placeholder="Enter contact number"
+                           pattern="[0-9]{10}" maxlength="10" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Expected Donors *</label>
+                    <input type="number" id="expectedDonors"
+                           placeholder="Enter expected donors" min="1" required>
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn" onclick="closeForm()">
+                    Cancel
+                </button>
+
+                <button type="submit" class="save-btn" id="saveBtn">
+                    <i class="fas fa-check"></i> Save Camp
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
